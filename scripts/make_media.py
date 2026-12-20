@@ -123,8 +123,8 @@ def hero(src):
 CW, CH = 840, 266
 CARDS = [
     # file, crop centre (x, y) on 3840x2160, mirror, tilt (degrees), title, lines, stack
-    ("project-valorant.webp", 1100, 520, False, 0, "Valorant Thing",
-     ["Desktop companion for VALORANT: instalock,", "map dodging, party tools and live match info."], "Tauri  ·  Rust  ·  React"),
+    ("project-summitbl.webp", 1100, 520, False, 0, "SummitBL",
+     ["Fortnite lobby bot and bot lobbies service,", "built on Epic Games APIs."], "TypeScript  ·  Rust  ·  Closed source"),
     ("project-onyx.webp", 2850, 420, True, 0, "Onyx",
      ["Co-developing an OGFN project to bring", "back Fortnite Chapter 3 Season 3."], "Fortnite  ·  Backend"),
     ("project-juicevault.webp", 1500, 1450, False, -7, "JuiceVault",
@@ -163,7 +163,10 @@ def card_overlay(title, lines, stack, path):
 def cards(src):
     tmp = tempfile.mkdtemp()
     rounded_mask(CW, CH, 18, os.path.join(tmp, "round.png"))
+    only = sys.argv[3:] if len(sys.argv) > 3 else None
     for fname, cx, cy, mirror, tilt, title, lines, stack in CARDS:
+        if only and fname not in only:
+            continue
         ov = os.path.join(tmp, fname + ".png")
         card_overlay(title, lines, stack, ov)
         th = math.radians(abs(tilt))
@@ -184,4 +187,4 @@ def cards(src):
 
 
 if __name__ == "__main__":
-    {"hero": hero, "cards": cards}[sys.argv[1]](sys.argv[2])
+    {"hero": hero, "cards": cards}[sys.argv[1]](sys.argv[2])  # cards: optional file names after the video to build only those
